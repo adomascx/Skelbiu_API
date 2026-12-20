@@ -15,6 +15,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/adomascx/Skelbiu_API/internal/defaults"
 	"github.com/adomascx/Skelbiu_API/internal/model"
 	"github.com/gocolly/colly/v2"
 	utls "github.com/refraction-networking/utls"
@@ -26,7 +27,6 @@ const (
 	skelbiuHost     = "www.skelbiu.lt"
 	chromeUA        = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36"
 	listingsPerPage = 24
-	defaultPages    = 5
 )
 
 var (
@@ -52,7 +52,7 @@ func ScrapeListings(query model.QueryParams, pages int) (model.Listings, error) 
 
 	// Default pages value and error handling
 	if pages == 0 {
-		pages = defaultPages
+		pages = defaults.DefaultPages
 	}
 
 	// Listings init
@@ -60,7 +60,7 @@ func ScrapeListings(query model.QueryParams, pages int) (model.Listings, error) 
 
 	// Set concurrency based on env file. May result in blocked requests.
 	// Defaults to 'false'
-	useConcurrency := strings.EqualFold(os.Getenv("USE_CONCURRENCY"), "true")
+	useConcurrency := strings.EqualFold(os.Getenv("UseConcurrency"), "true")
 
 	// Set up colly collector
 	collector := colly.NewCollector(
@@ -70,15 +70,15 @@ func ScrapeListings(query model.QueryParams, pages int) (model.Listings, error) 
 	)
 
 	// set the rate limit from env
-	rateLimit := os.Getenv("RATE_LIMIT")
+	rateLimit := os.Getenv("RateLimit")
 
 	if rateLimit == "" {
-		rateLimit = "1500"
+		rateLimit = defaults.RateLimit
 	}
 
 	delay, err := time.ParseDuration(rateLimit + "ms")
 	if err != nil {
-		return nil, fmt.Errorf("could not parse duration for RATE_LIMIT: %w\n", err)
+		return nil, fmt.Errorf("could not parse duration for RateLimit: %w\n", err)
 	}
 
 	if pages > 1 {

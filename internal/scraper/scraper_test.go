@@ -2,6 +2,7 @@ package scraper
 
 import (
 	"os"
+	"strings"
 	"testing"
 
 	"github.com/adomascx/Skelbiu_API/internal/model"
@@ -18,9 +19,9 @@ func TestMain(m *testing.M) {
 }
 
 func TestEnvLoad(t *testing.T) {
-	env := os.Getenv("USE_CONCURRENCY")
-	if env != "true" && env != "false" {
-		t.Errorf("env loading - variable not present or empty:\nHave = %v\nWant =  %v", os.Getenv("USE_CONCURRENCY"), "true or false")
+	env := os.Getenv("UseConcurrency")
+	if !strings.EqualFold(env, "true") && !strings.EqualFold(env, "false") {
+		t.Errorf("env loading - variable not present or empty:\nHave = %v\nWant =  %v", os.Getenv("UseConcurrency"), "true or false")
 	}
 }
 

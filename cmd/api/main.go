@@ -5,11 +5,10 @@ import (
 	"net/http"
 	"os"
 
+	"github.com/adomascx/Skelbiu_API/internal/defaults"
 	"github.com/adomascx/Skelbiu_API/internal/handler"
 	"github.com/joho/godotenv"
 )
-
-const DEFAULT_PORT = "8080"
 
 func main() {
 
@@ -23,9 +22,9 @@ func main() {
 	mux.HandleFunc("GET /listings", handler.GetListings)
 
 	// HTTP server
-	port := os.Getenv("PORT")
+	port := os.Getenv("ServerPort")
 	if port == "" {
-		port = DEFAULT_PORT
+		port = defaults.Port
 	}
 
 	log.Println("Listening on port", port)
