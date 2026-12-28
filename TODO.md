@@ -1,5 +1,30 @@
 # TO-DO
 
+## Shit Code
+
+### Fix broken scraping
+
+Currently scraping is non-functional both due to IP blocking and HTTP missmatch
+For more info: research "http.Client HTTP2 vs HTTP1.1" or similar
+
+- [x] so fix it
+- [ ] also 'Add exported browser cookies to request' (questionably needed)
+
+Update: general request-making was very prone to blocking. As such:
+
+- [ ] Use the same session cookies between requests
+  - [ ] renew after some requests/some time
+- [ ] Match request info with TLS
+- [ ] request Skelbiu with full URL instead of only requested query
+  - [ ] Check how empty query params are done by Skelbiu
+
+### Unify/standardize codebase
+
+- [ ] setting default values (env > hardcoded)
+  - [x] hardcoded value naming convention
+  - [x] unified place to put hardcoded vals
+  - [ ] accept more vals from env (possibly add 'optional' section to `.env.example`)
+
 ## Improve user experience
 
 ### More binary executable tools
@@ -10,7 +35,7 @@ Server-facing UX SHOULD be simple and minimalistic.
 Ideally, usage should be:
 
 - config stays in `.env` file:
-  - supply a `.env.example` file as documentation
+  - supply a `.env.example` file as documentation (possibly add 'optional' section to `.env.example`)
   - if no `.env` exists, fall back defaults in the programs
   - else, use `.env`
 - tools accessible via flags (e.g. `--version`, `--port`)
@@ -28,20 +53,23 @@ Ideally, usage should be:
 ### Better release system
 
 - [x] Generalize compilation in Makefile
-- [ ] Remove Pascal code in installer script
-- [ ] Add rolling release with compiled installer and Linux binaries
+- [x] ~~Remove Pascal code in installer script~~ Installer removed as a whole
+- [ ] Add rolling release
+  - [ ] Implement a CI/CD-like pipeline in GitHub, possibly with GitHub Actions
 
 ### More standard API interface
 
 >[!IMPORTANT]
-> Only release this as part of v2.0
+> Only release API changes as part of v2.0
 
 - [ ] Make API use skelbiu url names, not Go struct fields
+- [ ] Port functionality added to skelbiu.lt (e.g. 'verified-only' sellers)
 
 ## Proper backend deployment
 
-- [ ] Add graceful shutdowns for server (test with launching a compiled executable or something)
-- [ ] Add handling for Network interruptions by starting server again automatically
+- [x] ~~Add better compatibility on Linux servers (maybe make it a systemd daemon service)~~ Containerized
+- [ ] Add graceful shutdowns for server (test with compiled executable)
+- [ ] Add handling for network interruptions by starting server again automatically (could be solved with systemd)
 
 ## Industry standards / security
 
@@ -54,3 +82,14 @@ Look into:
 - [ ] generating free API keys
 - [ ] rate limiting on said free keys
 - [ ] idk
+
+### DB
+
+Store auth stuff in PostreSQL
+
+### License
+
+- [ ] decide on what license to use
+- [ ] implement license in project + GitHub
+
+<!-- Make sure license makes me sound better :) -->
