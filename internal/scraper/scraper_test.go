@@ -1,36 +1,20 @@
 package scraper
 
 import (
-	"os"
-	"strings"
 	"testing"
 
+	"github.com/adomascx/Skelbiu_API/internal/config"
 	"github.com/adomascx/Skelbiu_API/internal/model"
-	"github.com/joho/godotenv"
 )
 
-func TestMain(m *testing.M) {
-	err := godotenv.Load("../../.env")
-	if err != nil {
-		panic(err)
-	}
-
-	os.Exit(m.Run())
-}
-
-func TestEnvLoad(t *testing.T) {
-	env := os.Getenv("USE_CONCURRENY")
-	if !strings.EqualFold(env, "true") && !strings.EqualFold(env, "false") {
-		t.Errorf("env loading - variable not present or empty:\nHave = %v\nWant =  %v", os.Getenv("USE_CONCURRENY"), "true or false")
-	}
-}
-
-// Non-standard test, only checks for error
-// The only logical way to implement actual tests would be to mimic Skelbiu.lt's HTTP endpoint, which is out of scope for this project
+// Not a unit test, only checks for error
+// The only feasible way to implement actual tests would be to mimic Skelbiu.lt's HTTP endpoint, which is out of scope for this project
 func TestScrapeListings(t *testing.T) {
-	_, err := ScrapeListings(model.QueryParams{CategoryID: 80}, 1)
+	cfg, err := config.Load()
+
+	_, err = ScrapeListings(model.QueryParams{CategoryID: 80}, 1, cfg)
 	if err != nil {
-		t.Errorf("could not do ScrapeListings(): %v\n", err)
+		t.Errorf("ScrapeListings() - returned error: %v", err)
 	}
 }
 

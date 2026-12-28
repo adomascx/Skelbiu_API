@@ -10,6 +10,7 @@ import (
 	"reflect"
 	"strconv"
 
+	"github.com/adomascx/Skelbiu_API/internal/config"
 	"github.com/adomascx/Skelbiu_API/internal/model"
 	"github.com/adomascx/Skelbiu_API/internal/scraper"
 )
@@ -19,7 +20,7 @@ func GetHealth(w http.ResponseWriter, r *http.Request) {
 	w.Write([]byte("OK"))
 }
 
-func GetListings(w http.ResponseWriter, r *http.Request) {
+func GetListings(w http.ResponseWriter, r *http.Request, cfg config.Config) {
 	err := r.ParseForm()
 	if err != nil {
 		log.Printf("could not do r.ParseForm(%v): %v\n", r.Form, err)
@@ -39,7 +40,7 @@ func GetListings(w http.ResponseWriter, r *http.Request) {
 	log.Printf("parsed query: %v, %v", query, pages)
 
 	// scrape listings with the given params
-	listings, err := scraper.ScrapeListings(query, pages)
+	listings, err := scraper.ScrapeListings(query, pages, cfg)
 	if err != nil {
 		log.Printf("could not do ScrapeListings(%v, %v): %v\n", query, pages, err)
 		http.Error(w, "failed to scrape", http.StatusInternalServerError)

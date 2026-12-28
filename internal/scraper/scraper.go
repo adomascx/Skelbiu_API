@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/adomascx/Skelbiu_API/internal/defaults"
+	"github.com/adomascx/Skelbiu_API/internal/config"
 	"github.com/adomascx/Skelbiu_API/internal/model"
 	"github.com/gocolly/colly/v2"
 	utls "github.com/refraction-networking/utls"
@@ -34,7 +34,10 @@ var (
 )
 
 // If pages is set to 0, defaults to 5
-func ScrapeListings(query model.QueryParams, pages int) (model.Listings, error) {
+func ScrapeListings(query model.QueryParams, pages int, cfg config.Config) (model.Listings, error) {
+	// error kept in function-scope
+	var err error
+
 	if query == (model.QueryParams{}) {
 		return nil, errors.New("no query given")
 	}
@@ -42,9 +45,10 @@ func ScrapeListings(query model.QueryParams, pages int) (model.Listings, error) 
 		return nil, errors.New("pages must be >= 0")
 	}
 
-	// Default pages value and error handling
+	// set default pages
+	// first set to default, override if exists in env
 	if pages == 0 {
-		pages = defaults.DefaultPages
+		pages = cfg.DefaultPages
 	}
 
 	// Listings init
@@ -61,16 +65,16 @@ func ScrapeListings(query model.QueryParams, pages int) (model.Listings, error) 
 		colly.AllowedDomains(skelbiuHost),
 	)
 
-	// set the rate limit from env
-	rateLimit := os.Getenv("RATE_LIMIT")
+	// set the rate limit
+	// first set to default, override if exists in env
+	delay := cfg.RateLimit
 
-	if rateLimit == "" {
-		rateLimit = defaults.RateLimit
-	}
-
-	delay, err := time.ParseDuration(rateLimit + "ms")
-	if err != nil {
-		return nil, fmt.Errorf("could not parse duration for RateLimit: %w\n", err)
+	if envRateLimit := os.Getenv("RATE_LIMIT"); envRateLimit != "" {
+		var err error
+		delay, err = time.ParseDuration(envRateLimit + "ms")
+		if err != nil {
+			return nil, fmt.Errorf("could not parse duration for RateLimit: %w\n", err)
+		}
 	}
 
 	if pages > 1 {

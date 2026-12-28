@@ -1,35 +1,31 @@
 package main
 
 import (
-	"errors"
 	"log"
 	"net/http"
-	"os"
 
-	"github.com/adomascx/Skelbiu_API/internal/defaults"
+	"github.com/adomascx/Skelbiu_API/internal/config"
 	"github.com/adomascx/Skelbiu_API/internal/handler"
-	"github.com/joho/godotenv"
 )
 
 func main() {
-
-	// Docker loads env itself without creating an .env file, so an error here would be redundant
-	if err := godotenv.Load(); err != nil && !errors.Is(err, os.ErrNotExist) {
-		log.Fatal("Bad .env file: ", err)
+	cfg, err := config.Load()
+	if err != nil {
+		log.Fatal("could not load config:", err)
 	}
 
 	mux := http.NewServeMux()
+
 	mux.HandleFunc("/health", handler.GetHealth)
-	mux.HandleFunc("GET /listings", handler.GetListings)
+
+	// function closure so we can pass config into the handler
+	mux.HandleFunc("GET /listings", func(w http.ResponseWriter, r *http.Request) {
+		handler.GetListings(w, r, cfg)
+	})
 
 	// HTTP server
-	port := os.Getenv("PORT")
-	if port == "" {
-		port = defaults.Port
-	}
-
-	log.Println("Listening on port", port)
-	if err := http.ListenAndServe(":"+port, mux); err != nil {
+	log.Println("Listening on port", cfg.Port)
+	if err := http.ListenAndServe(":"+cfg.Port, mux); err != nil {
 		log.Fatal("Server failed to start:", err)
 	}
 
