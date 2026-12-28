@@ -1,0 +1,13 @@
+services:
+  proxy:
+    image: ghcr.io/flaresolverr/flaresolverr:v3.5.2
+
+  api:
+    build: .
+    ports:
+      - "8080:8080"
+    env_file: 
+    - path: .env
+      required: false
+    depends_on:
+      - proxy

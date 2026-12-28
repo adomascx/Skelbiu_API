@@ -31,4 +31,4 @@ windows:
 	GOOS=windows GOARCH=amd64 go build -o $(OUTPUT_DIR)/$(EXEC_NAME)_$(VERSION)_windows_amd64.exe $(MAIN_DIR)/
 
 clean:
-	rm -rf $(OUTPUT_DIR)/
+	rm -f $(OUTPUT_DIR)/$(EXEC_NAME)_*
