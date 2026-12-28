@@ -65,8 +65,6 @@ func GetListings(w http.ResponseWriter, r *http.Request) {
 		log.Printf("Filtered %v items, now have %v", delta, len(listings))
 	}
 
-	log.Printf("[testing] first found listing:\n%+v", listings[0])
-
 	// Write response as encoded JSON
 	w.WriteHeader(http.StatusOK)
 	json.NewEncoder(w).Encode(listings)

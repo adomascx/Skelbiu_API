@@ -1,5 +1,5 @@
 # Build artifacts
-build/
+build/*
 *.exe
 
 # Test binary, built with `go test -c`
@@ -19,6 +19,3 @@ go.work.sum
 
 # air Temporary files
 **/tmp/
-
-# results
-response.json

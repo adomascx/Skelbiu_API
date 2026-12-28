@@ -31,14 +31,6 @@ const (
 
 var (
 	cookieJar, _ = cookiejar.New(nil)
-	// TODO: Add exported browser cookies to request
-	// OTAdditionalConsentString: 1~
-	// OptanonAlertBoxClosed: 2026-06-13T16:38:32.191Z
-	// eupubconsent-v2: CQlvIEgQlvIEgAcABBLTCjFgAAAAAELAAChQAAAUBQDMFComhLB0kChQWAIERAgjiACAABgAAkBQAQJgQQByBAEPsIgAAAQAAgAMAABBAACAAASABCIAAACAQAiACEQABgAACAQAUCAACIixAAgABANBQCAggEgwAQIQojBAgAAAAAAACAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAIABAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAEAQhAOAAWADUAKoAbwBgAFzAMUAbQBHoCrAFigLRAXIAuwgAIAAeAGgAZYA5ACOAKTAWIBAQtAEABqAMAA
-	// __cf_bm: GgnXM1q_14jnYaSP8v_quGPH
-	// sessionRemID: cpb564v2gm977jul1mkllac4bu
-	// PHPSESSID: cpb564v2gm977jul1mkllac4bu
-	// OptanonConsent: isGpcEnabled
 )
 
 // If pages is set to 0, defaults to 5
@@ -60,7 +52,7 @@ func ScrapeListings(query model.QueryParams, pages int) (model.Listings, error) 
 
 	// Set concurrency based on env file. May result in blocked requests.
 	// Defaults to 'false'
-	useConcurrency := strings.EqualFold(os.Getenv("UseConcurrency"), "true")
+	useConcurrency := strings.EqualFold(os.Getenv("USE_CONCURRENY"), "true")
 
 	// Set up colly collector
 	collector := colly.NewCollector(
@@ -70,7 +62,7 @@ func ScrapeListings(query model.QueryParams, pages int) (model.Listings, error) 
 	)
 
 	// set the rate limit from env
-	rateLimit := os.Getenv("RateLimit")
+	rateLimit := os.Getenv("RATE_LIMIT")
 
 	if rateLimit == "" {
 		rateLimit = defaults.RateLimit

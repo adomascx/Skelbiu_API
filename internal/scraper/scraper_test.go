@@ -19,9 +19,9 @@ func TestMain(m *testing.M) {
 }
 
 func TestEnvLoad(t *testing.T) {
-	env := os.Getenv("UseConcurrency")
+	env := os.Getenv("USE_CONCURRENY")
 	if !strings.EqualFold(env, "true") && !strings.EqualFold(env, "false") {
-		t.Errorf("env loading - variable not present or empty:\nHave = %v\nWant =  %v", os.Getenv("UseConcurrency"), "true or false")
+		t.Errorf("env loading - variable not present or empty:\nHave = %v\nWant =  %v", os.Getenv("USE_CONCURRENY"), "true or false")
 	}
 }
 

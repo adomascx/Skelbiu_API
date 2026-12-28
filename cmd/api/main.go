@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"log"
 	"net/http"
 	"os"
@@ -12,9 +13,9 @@ import (
 
 func main() {
 
-	err := godotenv.Load()
-	if err != nil {
-		log.Println("Couldn't load .env file: ", err)
+	// Docker loads env itself without creating an .env file, so an error here would be redundant
+	if err := godotenv.Load(); err != nil && !errors.Is(err, os.ErrNotExist) {
+		log.Fatal("Bad .env file: ", err)
 	}
 
 	mux := http.NewServeMux()
@@ -22,14 +23,13 @@ func main() {
 	mux.HandleFunc("GET /listings", handler.GetListings)
 
 	// HTTP server
-	port := os.Getenv("ServerPort")
+	port := os.Getenv("PORT")
 	if port == "" {
 		port = defaults.Port
 	}
 
 	log.Println("Listening on port", port)
-	err = http.ListenAndServe(":"+port, mux)
-	if err != nil {
+	if err := http.ListenAndServe(":"+port, mux); err != nil {
 		log.Fatal("Server failed to start:", err)
 	}
 
