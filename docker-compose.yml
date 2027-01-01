@@ -1,13 +1,19 @@
 services:
   proxy:
     image: ghcr.io/flaresolverr/flaresolverr:v3.5.2
+    ports:
+      - "127.0.0.1:8191:8191"
 
   api:
     build: .
     ports:
-      - "8080:8080"
-    env_file: 
-    - path: .env
-      required: false
+      - "${PORT:-8080}:8080"
+    environment:
+      DEFAULT_PAGES: 
+      USE_CONCURRENY: 
+      RATE_LIMIT: 
+      USE_CACHING: 
+      FLARESOLVERR_URL: http://proxy:8191/v1
     depends_on:
       - proxy
+

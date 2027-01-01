@@ -10,14 +10,14 @@ A REST API written in Go that returns structured skelbiu.lt listing data.
     - [Tech Stack](#tech-stack)
     - [Features](#features)
     - [Project Structure](#project-structure)
-  - [Getting started](#getting-started)
+  - [Getting Started](#getting-started)
   - [Design Notes](#design-notes)
     - [Process Flow Diagram](#process-flow-diagram)
-    - [Planned features](#planned-features)
+    - [Planned Features](#planned-features)
 
 ## Project Description
 
-This project implements an API that returns a structured JSON representation of public Skelbiu.lt listings' data.
+This project implements a REST API that structurizes public Skelbiu.lt listings' data and returns a JSON representation.
 Aside from that, it serves as a personal training ground for learning Go's networking and API development fundamentals, both in serving and receiving HTTP requests, as well as best practices in production environments.
 
 > [!IMPORTANT]  
@@ -34,12 +34,13 @@ Aside from that, it serves as a personal training ground for learning Go's netwo
 
 ### Features
 
-- Filtering/conversion of listing data into predefinded structs
+- Filtering/conversion of listing data
 - Full OpenAPI specifications
-- Integrated Postman `Local` and `Prod` environments
-- Ready-to-use Air and Postman configs
-- Full unit testing/benchmarks suite
 - Parallel page retrieval and processing
+- Easily reproducible development environment:
+  - Integrated Postman `Local` and `Prod` environments
+  - Ready-to-use Air and Postman configs
+  - Full unit testing/benchmarks suite
 
 ### Project Structure
 
@@ -51,25 +52,18 @@ Aside from that, it serves as a personal training ground for learning Go's netwo
   - `internal/scraper` - Scraper implementation
 - `postman` - Postman collections and environments for testing
 
-## Getting started
+## Getting Started
 
 The live development server can be run with *air*:
 
-```cmd
+```bash
 air
 ```
 
 If you want to run manually instead, use:
 
-```cmd
+```bash
 go run ./cmd/api
-```
-
-Change:
-
-```cmd
-go run ./cmd/api \
-    PORT=8081
 ```
 
 ## Design Notes
@@ -85,7 +79,7 @@ Our greatest scientists have created this wonderful process flow chart to illust
 
 ![Cool and awesome flowchart](logic.png)
 
-### Planned features
+### Planned Features
 
 - Local server deployment
 - Front-end API demo
