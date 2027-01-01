@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"log"
 	"net/http"
 
@@ -13,6 +14,7 @@ func main() {
 	if err != nil {
 		log.Fatal("could not load config:", err)
 	}
+	fmt.Printf("Loaded env: \n%+v\n", cfg)
 
 	mux := http.NewServeMux()
 

@@ -45,8 +45,7 @@ func ScrapeListings(query model.QueryParams, pages int, cfg config.Config) (mode
 		return nil, errors.New("pages must be >= 0")
 	}
 
-	// set default pages
-	// first set to default, override if exists in env
+	// if pages weren't in query, set to default from config
 	if pages == 0 {
 		pages = cfg.DefaultPages
 	}
@@ -65,17 +64,8 @@ func ScrapeListings(query model.QueryParams, pages int, cfg config.Config) (mode
 		colly.AllowedDomains(skelbiuHost),
 	)
 
-	// set the rate limit
-	// first set to default, override if exists in env
+	// set the rate limit from config
 	delay := cfg.RateLimit
-
-	if envRateLimit := os.Getenv("RATE_LIMIT"); envRateLimit != "" {
-		var err error
-		delay, err = time.ParseDuration(envRateLimit + "ms")
-		if err != nil {
-			return nil, fmt.Errorf("could not parse duration for RateLimit: %w\n", err)
-		}
-	}
 
 	if pages > 1 {
 		err = collector.Limit(&colly.LimitRule{
